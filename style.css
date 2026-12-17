@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap");
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Poppins", Arial, sans-serif; background: #fff6f4; color: #4a2a35; }
+
+nav { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 10px 20px; background: white; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+nav b { font-family: "Great Vibes", cursive; font-size: 30px; color: #b8285a; }
+nav a { margin-left: 16px; color: #4a2a35; text-decoration: none; font-size: 14px; }
+.banner { overflow: hidden; white-space: nowrap; background: #b8285a; color: white; padding: 8px 0; }
+.banner span { display: inline-block; padding-left: 100%; animation: slide 15s linear infinite; }
+@keyframes slide { to { transform: translateX(-100%); } }
+
+header { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 80px 20px; text-align: center; color: white; background: linear-gradient(rgba(120,20,60,0.45), rgba(214,51,108,0.55)), url("images/nail1.jpg") center / cover; border-radius: 0 0 50px 50px; }
+h1 { font-family: "Great Vibes", cursive; font-size: 80px; font-weight: 400; margin: 0; }
+#langBtn { position: absolute; top: 20px; right: 20px; padding: 8px 18px; }
+.btn, button { display: inline-block; background: linear-gradient(135deg, #e0527f, #b8285a); color: white; border: 2px solid #f3d29b; border-radius: 30px; padding: 12px 32px; font-family: inherit; font-size: 16px; text-decoration: none; cursor: pointer; }
+
+section { max-width: 650px; margin: 60px auto; padding: 0 20px; scroll-margin-top: 80px; }
+h2 { font-family: "Playfair Display", serif; font-size: 30px; text-align: center; color: #b8285a; }
+h2::after { content: ""; display: block; width: 60px; height: 3px; margin: 10px auto 0; background: #d4a857; }
+ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; }
+li { background: white; padding: 25px 15px; text-align: center; border-radius: 20px; border-top: 4px solid #d4a857; box-shadow: 0 8px 20px rgba(184,40,90,0.12); }
+li::before { content: "💅🏾"; display: block; font-size: 30px; }
+.steps { padding-left: 20px; }
+.steps li { text-align: left; margin-bottom: 12px; padding: 15px; }
+.steps li::before { content: none; }
+
+.about { text-align: center; }
+.about img { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; border: 5px solid #f3d29b; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 100px 100px 15px 15px; }
+
+.hand { display: flex; justify-content: center; align-items: flex-end; gap: 12px; margin-bottom: 20px; }
+.nail { width: 40px; height: 80px; border-radius: 50% 50% 35% 35%; box-shadow: inset 8px 8px 12px rgba(255,255,255,0.4); }
+.nail:nth-child(1), .nail:nth-child(5) { height: 60px; }
+.nail:nth-child(3) { height: 95px; }
+.swatches { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.swatch { width: 40px; height: 40px; padding: 0; border-radius: 50%; }
+.center { text-align: center; }
+
+form { background: white; padding: 25px; border-radius: 25px; box-shadow: 0 10px 30px rgba(184,40,90,0.15); }
+label { display: block; margin: 14px 0 5px; }
+input, select { width: 100%; padding: 12px; border: 1px solid #f1c4d2; border-radius: 12px; font-family: inherit; font-size: 16px; }
+form button { width: 100%; }
+.surprise { margin-top: 10px; }
+#preview { display: block; max-width: 100%; margin: 12px auto 0; border-radius: 15px; }
+#preview[hidden], .about img[hidden] { display: none; }
+
+blockquote { margin: 0 0 15px; padding: 20px; background: white; border-left: 4px solid #d4a857; border-radius: 15px; font-style: italic; }
+.contact { text-align: center; }
+.contact a { color: #b8285a; font-weight: 600; }
+.float { position: fixed; right: 20px; bottom: 20px; z-index: 30; background: #25d366; color: white; padding: 12px 18px; border-radius: 30px; text-decoration: none; }
+footer { text-align: center; padding: 40px 20px 90px; background: #4a1f30; color: white; }
+footer b { font-family: "Great Vibes", cursive; font-size: 36px; }
+.sparkle { position: fixed; top: -30px; pointer-events: none; z-index: 10; animation: fall 5s linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }

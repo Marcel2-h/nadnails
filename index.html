@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NadNails</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <button type="button" id="langBtn">Français</button>
+    <h1>NadNails</h1>
+    <p data-fr="De beaux ongles, faits pour vous">Beautiful nails, made for you</p>
+    <a class="btn" href="#booking" data-fr="Réserver">Book now</a>
+  </header>
+
+  <section class="about">
+    <h2 data-fr="À propos de moi">About me</h2>
+    <img src="images/me.jpg" alt="NadNails nail tech" onerror="this.hidden=true">
+    <p data-fr="Bonjour ! Je suis prothésiste ongulaire à Douala. J'aime créer des ongles qui vous donnent confiance en vous.">Hello! I'm a nail tech in Douala. I love creating nails that make you feel confident.</p>
+  </section>
+
+  <section>
+    <h2 data-fr="Nos services">Our services</h2>
+    <ul>
+      <li data-fr="Vernis gel">Gel polish</li>
+      <li data-fr="Pose en acrylique">Acrylic set</li>
+      <li data-fr="Décoration d'ongles">Nail art</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-fr="Mon travail">My work</h2>
+    <div class="gallery">
+      <img src="images/nail1.jpg" alt="Nail design 1">
+      <img src="images/nail2.jpg" alt="Nail design 2">
+      <img src="images/nail3.jpg" alt="Nail design 3">
+    </div>
+  </section>
+
+  <section>
+    <h2 data-fr="Comment réserver">How booking works</h2>
+    <ol class="steps">
+      <li data-fr="Remplissez le formulaire">Fill in the form</li>
+      <li data-fr="Envoyez le message et votre photo sur WhatsApp">Send the message and your photo on WhatsApp</li>
+      <li data-fr="Attendez ma confirmation">Wait for my confirmation</li>
+    </ol>
+  </section>
+
+  <section id="booking">
+    <h2 data-fr="Prendre rendez-vous">Book an appointment</h2>
+    <form id="bookingForm">
+      <label for="name" data-fr="Votre nom">Your name</label>
+      <input type="text" id="name" required>
+
+      <label for="service" data-fr="Prestation">Service</label>
+      <select id="service">
+        <option data-fr="Vernis gel">Gel polish</option>
+        <option data-fr="Pose en acrylique">Acrylic set</option>
+        <option data-fr="Décoration d'ongles">Nail art</option>
+        <option data-fr="Autre">Other</option>
+      </select>
+
+      <label for="details" data-fr="Décrivez les ongles souhaités">Describe the nails you want</label>
+      <input type="text" id="details">
+
+      <label for="budget" data-fr="Votre budget (FCFA)">Your budget (FCFA)</label>
+      <input type="number" id="budget" min="0" required>
+
+      <label for="date">Date</label>
+      <input type="date" id="date" required>
+
+      <label for="time" data-fr="Heure">Time</label>
+      <input type="time" id="time" required>
+
+      <label for="inspo" data-fr="Votre photo d'inspiration">Your inspo photo</label>
+      <input type="file" id="inspo" accept="image/*">
+      <img id="preview" alt="Inspo preview" hidden>
+
+      <p data-fr="Après avoir envoyé le message sur WhatsApp, joignez votre photo d'inspiration.">After you send the message on WhatsApp, attach your inspo photo.</p>
+      <button type="submit" data-fr="Réserver sur WhatsApp">Book on WhatsApp</button>
+    </form>
+  </section>
+
+  <section>
+    <h2 data-fr="Avis des clientes">Client reviews</h2>
+    <blockquote>I love my nails</blockquote>
+    <blockquote>Thank you very much j’aime trop ❤️❤️❤️❤️❤️</blockquote>
+  </section>
+
+  <section class="contact">
+    <h2 data-fr="Me trouver">Find me</h2>
+    <p>📍 Douala, Bonaberi</p>
+    <p>🕘 Mon–Sat, 9am–5pm</p>
+    <p><a href="https://www.tiktok.com/@_nad_28">TikTok</a></p>
+    <p><a href="https://wa.me/237655219018">WhatsApp: +237 655 219 018</a></p>
+  </section>
+
+  <a class="float" href="https://wa.me/237655219018">💬 WhatsApp</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
