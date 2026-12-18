@@ -1,3 +1,12 @@
+// ===== YOUR PAYMENT DETAILS: edit only the words between the quotes =====
+const deposit = {
+  momoNumber: "678757331",
+  momoName: "Hope Nadine",
+  omNumber: "655219018",
+  omName: "Nah Mercy"
+};
+// =========================================================================
+
 const langBtn = document.getElementById("langBtn");
 const texts = document.querySelectorAll("[data-fr]");
 let french = false;
@@ -6,10 +15,35 @@ const get = (id) => document.getElementById(id);
 
 texts.forEach((el) => (el.dataset.en = el.textContent));
 
-// Booking on WhatsApp
-get("bookingForm").addEventListener("submit", function (event) {
+// Booking on WhatsApp (uploads the inspo photo first)
+get("bookingForm").addEventListener("submit", async function (event) {
   event.preventDefault();
-  const message = [
+  const button = event.submitter;
+  const original = button.textContent;
+  let photoLink = "";
+  const file = get("inspo").files[0];
+
+  if (file) {
+    button.disabled = true;
+    button.textContent = say("Sending your photo...", "Envoi de votre photo...");
+    try {
+      const data = new FormData();
+      data.append("file", file);
+      data.append("upload_preset", "nadnails");
+      const res = await fetch("https://api.cloudinary.com/v1_1/ocgwifss/image/upload", {
+        method: "POST",
+        body: data
+      });
+      const json = await res.json();
+      photoLink = json.secure_url || "";
+    } catch (e) {
+      photoLink = "";
+    }
+    button.disabled = false;
+    button.textContent = original;
+  }
+
+  const lines = [
     say("Hello NadNails! I would like to book.", "Bonjour NadNails ! Je voudrais réserver."),
     say("Name: ", "Nom : ") + get("name").value,
     say("Service: ", "Prestation : ") + get("service").value,
@@ -17,8 +51,11 @@ get("bookingForm").addEventListener("submit", function (event) {
     "Budget: " + get("budget").value + " FCFA",
     "Date: " + get("date").value,
     say("Time: ", "Heure : ") + get("time").value
-  ].join("\n");
-  window.open("https://wa.me/237655219018?text=" + encodeURIComponent(message), "_blank");
+  ];
+  if (photoLink) lines.push(say("Inspo photo: ", "Photo d'inspiration : ") + photoLink);
+
+  done.hidden = false;
+  window.location.href = "https://wa.me/237655219018?text=" + encodeURIComponent(lines.join("\n"));
 });
 
 // Inspo preview
@@ -27,12 +64,10 @@ get("inspo").addEventListener("change", function () {
   if (this.files[0]) get("preview").src = URL.createObjectURL(this.files[0]);
 });
 
-// Menu, banner and footer
+// Menu and footer
 const nav = document.createElement("nav");
-const banner = document.createElement("div");
-banner.className = "banner";
 const footer = document.createElement("footer");
-document.body.prepend(nav, banner);
+document.body.prepend(nav);
 document.body.appendChild(footer);
 document.querySelector("ul").closest("section").id = "services";
 document.querySelector(".gallery").closest("section").id = "work";
@@ -81,19 +116,52 @@ useBtn.addEventListener("click", function () {
   get("details").scrollIntoView({ block: "center" });
 });
 
-// Languages
+// Policies, deposit, confirmation, privacy
+// EDIT THE TEXT INSIDE THE QUOTES. Keep the quotes and commas.
+const rules = [
+  ["A deposit is needed to confirm your appointment.", "Un acompte est nécessaire pour confirmer votre rendez-vous."],
+  ["Please cancel at least 24 hours before.", "Merci d'annuler au moins 24 heures avant."],
+  ["Please arrive on time. Late arrivals may be shortened.", "Merci d'arriver à l'heure. Un retard peut raccourcir la prestation."],
+  ["To reschedule, message me on WhatsApp.", "Pour reporter, écrivez-moi sur WhatsApp."]
+];
+const policies = document.createElement("section");
+get("booking").before(policies);
+const depositBox = document.createElement("section");
+get("booking").before(depositBox);
+const done = document.createElement("p");
+done.className = "done";
+done.hidden = true;
+get("bookingForm").after(done);
+const privacy = document.createElement("section");
+privacy.className = "privacy";
+document.body.insertBefore(privacy, footer);
+
+// Languages (everything that changes with the language is here)
 function draw() {
   texts.forEach((el) => (el.textContent = say(el.dataset.en, el.dataset.fr)));
   langBtn.textContent = say("Français", "English");
   nav.innerHTML = "<b>NadNails</b><div><a href='#services'>Services</a><a href='#work'>" +
     say("My work", "Créations") + "</a><a href='#booking'>" + say("Book", "Réserver") + "</a></div>";
-  banner.innerHTML = "<span>" + say("💅🏾 Book your set today ✨ NadNails 💖",
-    "💅🏾 Réservez votre pose ✨ NadNails 💖") + "</span>";
   footer.innerHTML = "<b>NadNails</b><p>" + say("Beautiful nails, made for you",
     "De beaux ongles, faits pour vous") + "</p><small>© " + new Date().getFullYear() + " NadNails · Douala</small>";
   surprise.textContent = say("🎲 Surprise me", "🎲 Surprenez-moi");
   tryOn.querySelector("h2").textContent = say("Try a colour", "Essayez une couleur");
   useBtn.textContent = say("Use this colour", "Choisir cette couleur");
+  policies.innerHTML = "<h2>" + say("Appointment policies", "Conditions de rendez-vous") +
+    "</h2><ol class='steps'>" + rules.map((r) => "<li>" + say(r[0], r[1]) + "</li>").join("") + "</ol>";
+  depositBox.innerHTML = "<h2>" + say("Deposit", "Acompte") + "</h2><div class='pay'>" +
+    "<p>" + say("To confirm your appointment, send a deposit to one of these numbers:",
+      "Pour confirmer votre rendez-vous, envoyez un acompte à l'un de ces numéros :") + "</p>" +
+    "<p>📱 <b>MTN MoMo:</b> " + deposit.momoNumber + " (" + deposit.momoName + ")</p>" +
+    "<p>🟠 <b>Orange Money:</b> " + deposit.omNumber + " (" + deposit.omName + ")</p>" +
+    "<p>" + say("Then send a screenshot of the payment on WhatsApp.",
+      "Envoyez ensuite la capture d'écran du paiement sur WhatsApp.") + "</p></div>";
+  done.textContent = say("✅ Almost done! Press Send in WhatsApp. Your booking is confirmed when I reply.",
+    "✅ Presque fini ! Appuyez sur Envoyer dans WhatsApp. Le rendez-vous est confirmé quand je réponds.");
+  privacy.innerHTML = "<details><summary>" + say("Privacy notice", "Confidentialité") + "</summary><p>" +
+    say("Your details are only used to arrange your appointment. They are sent to NadNails through WhatsApp. If you add an inspo photo, it is stored online and a link to it is sent to NadNails.",
+      "Vos informations servent uniquement à organiser votre rendez-vous. Elles sont envoyées à NadNails par WhatsApp. Si vous ajoutez une photo d'inspiration, elle est stockée en ligne et un lien vers celle-ci est envoyé à NadNails.") +
+    "</p></details>";
 }
 langBtn.addEventListener("click", function () {
   french = !french;
@@ -101,12 +169,64 @@ langBtn.addEventListener("click", function () {
 });
 draw();
 
-// Sparkles
-setInterval(function () {
-  const s = document.createElement("span");
-  s.className = "sparkle";
-  s.textContent = "✨";
-  s.style.left = Math.random() * 95 + "vw";
-  document.body.appendChild(s);
-  setTimeout(() => s.remove(), 5000);
-}, 900);
+// ---- Fancy deposit: cards, floating button, popup ----
+const payBtn = document.createElement("button");
+payBtn.type = "button";
+payBtn.className = "pay-float";
+const modal = document.createElement("div");
+modal.className = "modal";
+modal.hidden = true;
+document.body.append(payBtn, modal);
+
+function cards() {
+  const copy = say("Copy number", "Copier le numéro");
+  return "<div class='cards'>" +
+    "<div class='card momo'><span class='brand'>MTN MoMo</span><b class='num'>" + deposit.momoNumber +
+    "</b><small>" + deposit.momoName + "</small><button type='button' class='copy' data-copy='" +
+    deposit.momoNumber + "'>" + copy + "</button></div>" +
+    "<div class='card om'><span class='brand'>Orange Money</span><b class='num'>" + deposit.omNumber +
+    "</b><small>" + deposit.omName + "</small><button type='button' class='copy' data-copy='" +
+    deposit.omNumber + "'>" + copy + "</button></div></div>";
+}
+
+function drawPay() {
+  const intro = "<p class='center'>" + say("To confirm your appointment, send a deposit to one of these numbers:",
+    "Pour confirmer votre rendez-vous, envoyez un acompte à l'un de ces numéros :") + "</p>";
+  const after = "<p class='center'>" + say("Then send a screenshot of the payment on WhatsApp.",
+    "Envoyez ensuite la capture d'écran du paiement sur WhatsApp.") + "</p>";
+  depositBox.innerHTML = "<h2>" + say("Deposit", "Acompte") + "</h2>" + intro + cards() + after;
+  modal.innerHTML = "<div class='sheet'><button type='button' class='close'>✕</button><h2>" +
+    say("Pay your deposit", "Payer l'acompte") + "</h2>" + intro + cards() + after + "</div>";
+  payBtn.textContent = say("💰 Pay deposit", "💰 Payer l'acompte");
+}
+drawPay();
+langBtn.addEventListener("click", drawPay);
+
+payBtn.addEventListener("click", function () { modal.hidden = false; });
+modal.addEventListener("click", function (e) {
+  if (e.target === modal || e.target.closest(".close")) modal.hidden = true;
+});
+document.addEventListener("click", function (e) {
+  const b = e.target.closest("[data-copy]");
+  if (!b) return;
+  try {
+    navigator.clipboard.writeText(b.dataset.copy);
+    b.textContent = say("Copied ✓", "Copié ✓");
+    setTimeout(function () { b.textContent = say("Copy number", "Copier le numéro"); }, 1500);
+  } catch (err) {}
+});
+
+// ---- Google Maps button ----
+const place = "Bonaberi, Douala, Cameroon"; // change to your salon name or exact address
+const mapUrl = ""; // https://maps.app.goo.gl/nz22oKUZxusr7g9L8optional: 
+const mapLink = document.createElement("a");
+mapLink.className = "btn map";
+mapLink.target = "_blank";
+mapLink.rel = "noopener";
+document.querySelector(".contact").appendChild(mapLink);
+function drawMap() {
+  mapLink.href = mapUrl || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place));
+  mapLink.textContent = say("📍 Get directions", "📍 Itinéraire");
+}
+drawMap();
+langBtn.addEventListener("click", drawMap);

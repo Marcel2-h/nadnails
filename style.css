@@ -1,34 +1,78 @@
+/* ---- Classy directions button ---- */
+.contact a.map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  margin: 22px auto 0;
+  padding: 15px 28px;
+  background: linear-gradient(135deg, #d9a99d, #b9857a);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50px;
+  box-shadow: 0 10px 25px rgba(154, 114, 96, 0.35);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.contact a.map:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(154, 114, 96, 0.45);
+}
+.contact a.map:active { transform: translateY(0); }
+@media (max-width: 480px) {
+  .contact a.map { max-width: 100%; }
+}
+.contact a.map { display: inline-block; margin-top: 10px; color: white; }
+.pay-float { position: fixed; left: 20px; bottom: 20px; z-index: 30; border-radius: 30px; padding: 12px 18px; box-shadow: 0 5px 15px rgba(0,0,0,0.25); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; margin: 20px 0; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 15px; border-radius: 14px; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+.card .brand { font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
+.card .num { font-size: 22px; letter-spacing: 1px; }
+.card.momo { background: #ffcc00; color: #222; }
+.card.om { background: #ff7900; color: white; }
+.card .copy { background: rgba(255,255,255,0.9); color: #333; margin-top: 8px; padding: 8px 16px; }
+.modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(60,30,20,0.55); }
+.modal[hidden] { display: none; }
+.sheet { position: relative; width: 100%; max-width: 480px; max-height: 90vh; overflow: auto; background: #fbf6f3; border-radius: 16px; padding: 25px; }
+.sheet h2 { margin-top: 0; }
+.close { position: absolute; top: 10px; right: 10px; padding: 6px 12px; border-radius: 50%; }
 @import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap");
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; font-family: "Poppins", Arial, sans-serif; background: #fff6f4; color: #4a2a35; }
+body { margin: 0; font-family: "Poppins", Arial, sans-serif; background: #fbf6f3; color: #5c4438; }
 
-nav { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 10px 20px; background: white; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
-nav b { font-family: "Great Vibes", cursive; font-size: 30px; color: #b8285a; }
-nav a { margin-left: 16px; color: #4a2a35; text-decoration: none; font-size: 14px; }
-.banner { overflow: hidden; white-space: nowrap; background: #b8285a; color: white; padding: 8px 0; }
-.banner span { display: inline-block; padding-left: 100%; animation: slide 15s linear infinite; }
-@keyframes slide { to { transform: translateX(-100%); } }
+nav { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 16px 6vw; background: #f9f0ec; }
+nav b { font-family: "Playfair Display", serif; font-size: 24px; letter-spacing: 3px; color: #9a7260; }
+nav a { margin-left: 16px; color: #7a5c4e; text-decoration: none; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; }
 
-header { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 80px 20px; text-align: center; color: white; background: linear-gradient(rgba(120,20,60,0.45), rgba(214,51,108,0.55)), url("images/nail1.jpg") center / cover; border-radius: 0 0 50px 50px; }
-h1 { font-family: "Great Vibes", cursive; font-size: 80px; font-weight: 400; margin: 0; }
+header { min-height: 80vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; position: relative; padding: 80px 8vw; text-align: left; color: #7a5646; background: linear-gradient(90deg, #f7ece7 35%, rgba(247,236,231,0.2) 70%), url("images/nail1.jpg") right center / cover; }
+h1 { font-family: "Playfair Display", serif; font-size: clamp(48px, 9vw, 90px); font-weight: 600; line-height: 1.1; margin: 0; }
+header p { max-width: 320px; font-size: 17px; }
 #langBtn { position: absolute; top: 20px; right: 20px; padding: 8px 18px; }
-.btn, button { display: inline-block; background: linear-gradient(135deg, #e0527f, #b8285a); color: white; border: 2px solid #f3d29b; border-radius: 30px; padding: 12px 32px; font-family: inherit; font-size: 16px; text-decoration: none; cursor: pointer; }
+
+.btn, button { display: inline-block; background: #c4958a; color: white; border: none; border-radius: 3px; padding: 12px 30px; font-family: inherit; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; cursor: pointer; }
 
 section { max-width: 650px; margin: 60px auto; padding: 0 20px; scroll-margin-top: 80px; }
-h2 { font-family: "Playfair Display", serif; font-size: 30px; text-align: center; color: #b8285a; }
-h2::after { content: ""; display: block; width: 60px; height: 3px; margin: 10px auto 0; background: #d4a857; }
+h2 { font-family: "Playfair Display", serif; font-size: 30px; text-align: center; color: #8a6455; }
+h2::after { content: ""; display: block; width: 60px; height: 3px; margin: 10px auto 0; background: #c4958a; }
 ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; }
-li { background: white; padding: 25px 15px; text-align: center; border-radius: 20px; border-top: 4px solid #d4a857; box-shadow: 0 8px 20px rgba(184,40,90,0.12); }
+li { background: white; padding: 25px 15px; text-align: center; border-radius: 6px; border-top: 4px solid #c4958a; box-shadow: 0 6px 20px rgba(122,86,70,0.08); }
 li::before { content: "💅🏾"; display: block; font-size: 30px; }
 .steps { padding-left: 20px; }
 .steps li { text-align: left; margin-bottom: 12px; padding: 15px; }
 .steps li::before { content: none; }
 
 .about { text-align: center; }
-.about img { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; border: 5px solid #f3d29b; }
+.about img { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; border: 5px solid #e4d3cb; }
+.about img[hidden], #preview[hidden], .done[hidden] { display: none; }
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 100px 100px 15px 15px; }
+.gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; }
 
 .hand { display: flex; justify-content: center; align-items: flex-end; gap: 12px; margin-bottom: 20px; }
 .nail { width: 40px; height: 80px; border-radius: 50% 50% 35% 35%; box-shadow: inset 8px 8px 12px rgba(255,255,255,0.4); }
@@ -38,19 +82,20 @@ li::before { content: "💅🏾"; display: block; font-size: 30px; }
 .swatch { width: 40px; height: 40px; padding: 0; border-radius: 50%; }
 .center { text-align: center; }
 
-form { background: white; padding: 25px; border-radius: 25px; box-shadow: 0 10px 30px rgba(184,40,90,0.15); }
+form { background: white; padding: 25px; border-radius: 6px; box-shadow: 0 6px 20px rgba(122,86,70,0.08); }
 label { display: block; margin: 14px 0 5px; }
-input, select { width: 100%; padding: 12px; border: 1px solid #f1c4d2; border-radius: 12px; font-family: inherit; font-size: 16px; }
+input, select { width: 100%; padding: 12px; border: 1px solid #e4d3cb; border-radius: 4px; font-family: inherit; font-size: 16px; }
 form button { width: 100%; }
 .surprise { margin-top: 10px; }
-#preview { display: block; max-width: 100%; margin: 12px auto 0; border-radius: 15px; }
-#preview[hidden], .about img[hidden] { display: none; }
+#preview { display: block; max-width: 100%; margin: 12px auto 0; border-radius: 6px; }
+.done { background: #e7f8ec; padding: 15px; border-radius: 6px; text-align: center; }
+.privacy { text-align: center; font-size: 14px; }
 
-blockquote { margin: 0 0 15px; padding: 20px; background: white; border-left: 4px solid #d4a857; border-radius: 15px; font-style: italic; }
+blockquote { margin: 0 0 15px; padding: 20px; background: white; border-left: 4px solid #c4958a; border-radius: 6px; font-style: italic; }
 .contact { text-align: center; }
-.contact a { color: #b8285a; font-weight: 600; }
+.contact a { color: #9a7260; font-weight: 600; }
 .float { position: fixed; right: 20px; bottom: 20px; z-index: 30; background: #25d366; color: white; padding: 12px 18px; border-radius: 30px; text-decoration: none; }
-footer { text-align: center; padding: 40px 20px 90px; background: #4a1f30; color: white; }
-footer b { font-family: "Great Vibes", cursive; font-size: 36px; }
-.sparkle { position: fixed; top: -30px; pointer-events: none; z-index: 10; animation: fall 5s linear forwards; }
-@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+footer { text-align: center; padding: 40px 20px 90px; background: #5c4438; color: white; }
+footer b { font-family: "Playfair Display", serif; font-size: 28px; letter-spacing: 3px; }
+.pay { background: white; padding: 20px; border-radius: 6px; text-align: center; box-shadow: 0 6px 20px rgba(122,86,70,0.08); }
+.pay p { margin: 8px 0; }
